@@ -1,0 +1,499 @@
+{
+  "name": "Customer Support Ticket Automation - Commercial Template",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "customer support ticket form",
+        "formDescription": "please complete this form to submit your complaint or request, our support team will review your ticket and get to you",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "customer name"
+            },
+            {
+              "fieldLabel": "customer email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "complaint category",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Payment/Billing"
+                  },
+                  {
+                    "option": "Technical Problem"
+                  },
+                  {
+                    "option": "General Question/Feedback"
+                  },
+                  {
+                    "option": "service completely unavailable"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "severity",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "critical"
+                  },
+                  {
+                    "option": "high"
+                  },
+                  {
+                    "option": "medium"
+                  },
+                  {
+                    "option": "low"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "customer message"
+            }
+          ]
+        },
+        "options": {
+          "path": "",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thank you for contacting our support team. Your complaint has been received successfully. We will review your submission and get back to you."
+            }
+          }
+        }
+      },
+      "id": "a233c313-214a-43f7-888f-08b2234aa27b",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "ticket_id",
+              "type": "string",
+              "value": "=TKT-{{ $now.toFormat(\"yyyyMMdd\") }}-{{ $execution.id }}"
+            },
+            {
+              "id": "a2",
+              "name": "priority",
+              "type": "string",
+              "value": "=\n{{ \n  ($json[\"complaint category\"] || \"\").toLowerCase() === \"service completely unavailable\" ||\n  ($json.severity || \"\").toLowerCase() === \"critical\"\n    ? \"Critical\"\n    : (\n        ($json.severity || \"\").toLowerCase() === \"high\" ||\n        ($json[\"complaint category\"] || \"\").toLowerCase() === \"payment/billing\"\n      )\n      ? \"High\"\n      : (\n          ($json[\"complaint category\"] || \"\").toLowerCase() === \"technical problem\"\n            ? \"Medium\"\n            : \"Low\"\n        )\n}}\n"
+            },
+            {
+              "id": "a3",
+              "name": "department",
+              "type": "string",
+              "value": "={{ ($json[\"complaint category\"] || \"\").toLowerCase() === \"payment/billing\" ? \"billing\" : (([\"technical problem\", \"service completely unavailable\"].includes(($json[\"complaint category\"] || \"\").toLowerCase())) ? \"technical\" : \"general\") }}"
+            },
+            {
+              "id": "a4",
+              "name": "email_valid",
+              "type": "boolean",
+              "value": "={{ !!$json[\"customer email\"] && String($json[\"customer email\"]).includes(\"@\") }}"
+            },
+            {
+              "id": "a5",
+              "name": "status",
+              "type": "string",
+              "value": "={{ !!$json[\"customer email\"] && String($json[\"customer email\"]).includes(\"@\") ? \"Open\" : \"Needs review - missing email\" }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "6ab48edd-99b6-4b52-9c41-d407aab04db8",
+      "name": "Prepare ticket",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        352,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        }
+      },
+      "id": "baabcafa-56ff-457c-85dd-9c335d4342bd",
+      "name": "Store ticket in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1392,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.priority }}",
+              "rightValue": "Critical",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "20af8406-120b-471a-ae76-13d2badd10a5",
+      "name": "Is critical?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1008,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "SUPPORT_TEAM_EMAIL@example.com",
+        "subject": "=CRITICAL ticket {{ $json.ticket_id }}",
+        "emailType": "text",
+        "message": "=A critical support ticket needs immediate attention.\n\nTicket: {{ $json.ticket_id }}\nCustomer: {{ $json[\"customer name\"] }} ({{ $json[\"customer email\"] || \"no email\" }})\nCategory: {{ $json[\"complaint category\"] }}\nDepartment: {{ $json.department }}\n\nMessage:\n{{ $json[\"customer message\"] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "ccad15a8-202c-497e-a48c-875c79c1e3ea",
+      "name": "Alert support team",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.department }}",
+                    "rightValue": "billing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Billing"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.department }}",
+                    "rightValue": "technical",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Technical"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.department }}",
+                    "rightValue": "general",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "General"
+            }
+          ]
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "eb5eb351-ccaa-4d6b-8f96-e80dd0cc305f",
+      "name": "Route by department",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        832,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "BILLING_TEAM_EMAIL@example.com",
+        "subject": "=[Billing] Ticket {{ $json.ticket_id }}",
+        "emailType": "text",
+        "message": "=New {{ $json.priority }} priority ticket {{ $json.ticket_id }}\n\nCustomer: {{ $json[\"customer name\"] }} ({{ $json[\"customer email\"] || \"no email\" }})\nCategory: {{ $json[\"complaint category\"] }}\n\nMessage:\n{{ $json[\"customer message\"] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e820ab74-ed39-46c8-a75b-f7c14f7ca745",
+      "name": "Notify billing",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1328,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "TECHNICAL_TEAM_EMAIL@example.com",
+        "subject": "=[Technical] Ticket {{ $json.ticket_id }}",
+        "emailType": "text",
+        "message": "=New {{ $json.priority }} priority ticket {{ $json.ticket_id }}\n\nCustomer: {{ $json[\"customer name\"] }} ({{ $json[\"customer email\"] || \"no email\" }})\nCategory: {{ $json[\"complaint category\"] }}\n\nMessage:\n{{ $json[\"customer message\"] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "8bbd249b-8725-4e18-bf7b-fc1029553bcb",
+      "name": "Notify technical support",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1344,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "GENERAL_SUPPORT_EMAIL@example.com",
+        "subject": "=[General] Ticket {{ $json.ticket_id }}",
+        "emailType": "text",
+        "message": "=New {{ $json.priority }} priority ticket {{ $json.ticket_id }}\n\nCustomer: {{ $json[\"customer name\"] }} ({{ $json[\"customer email\"] || \"no email\" }})\nCategory: {{ $json[\"complaint category\"] }}\n\nMessage:\n{{ $json[\"customer message\"] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "d8928fee-b407-4904-9127-5229e2e0df6a",
+      "name": "Notify general support",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1344,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e1",
+              "leftValue": "={{ $json.email_valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6aedcc8b-fb2f-4f33-98b8-221f354ebe46",
+      "name": "Has valid email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1056,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json[\"customer email\"] }}",
+        "subject": "=We received your request - ticket {{ $json.ticket_id }}",
+        "emailType": "text",
+        "message": "=Hi {{ $json[\"customer name\"] }},\n\nThank you for contacting us. Your ticket ID is {{ $json.ticket_id }}.\nPriority: {{ $json.priority }}\n\nOur team will review it and get back to you soon.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "09d80867-92ad-4e13-bae3-1ee63fa80e9b",
+      "name": "Send customer confirmation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1408,
+        1152
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Prepare ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare ticket": {
+      "main": [
+        [
+          {
+            "node": "Store ticket in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is critical?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Route by department",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Has valid email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is critical?": {
+      "main": [
+        [
+          {
+            "node": "Alert support team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by department": {
+      "main": [
+        [
+          {
+            "node": "Notify billing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify technical support",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify general support",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has valid email?": {
+      "main": [
+        [
+          {
+            "node": "Send customer confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
