@@ -50,6 +50,8 @@ Important: Priority and department assignment in this version use condition-base
 
 Workflow Screenshots
 
+![Customer Support Form](screenshots/customer-support-form.png)
+
 Customer Support Form
 
 Workflow Overview
