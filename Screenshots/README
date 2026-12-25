@@ -1,1 +1,15 @@
+Customer Support Ticket Automation – Screenshots
 
+This folder contains screenshots documenting the Customer Support Ticket Automation workflow built with n8n.
+
+Screenshot Guide
+
+1. customer-support-form.png – Customer request submission form.
+2. customer-support-workflow-overview.png – Complete n8n workflow.
+3. ticket-processing.png – Ticket preparation and ID generation.
+4. department-routing.png – Department-based ticket routing.
+5. email-notification.png – Automated email notification.
+6. google-sheets-ticket-records.png – Ticket records stored in Google Sheets.
+7. successful-workflow-execution.png – Successful workflow execution.
+
+These screenshots are provided for portfolio demonstration and documentation.
