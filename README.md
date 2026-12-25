@@ -1,78 +1,62 @@
 Customer Support Ticket Automation
 
-Automated Customer Support Ticket Management with n8n
+An n8n workflow by Solomon Builds AI
 
-Customer Support Ticket Automation is a workflow built with n8n to help businesses receive, organise, prioritise, and route customer support requests automatically.
+A practical customer-support automation that captures incoming requests, creates a unique ticket reference, assigns a priority using configurable rules, routes requests to the appropriate team, sends email notifications, and records tickets in Google Sheets.
 
-The system captures customer enquiries through an online form, generates a unique ticket ID, applies priority rules, stores ticket information in Google Sheets, and sends email notifications to the appropriate support teams and customers.
+Portfolio demonstration: This repository contains a reusable workflow template. It is not presented as a live deployment for a customer.
 
 🎥 Project Demonstration
 
-Watch the workflow demonstration:
-
 ▶ Watch the Customer Support Ticket Automation Demo on YouTube
 
-🚩 The Problem
+The Problem
 
-Businesses often handle customer enquiries manually through emails and other communication channels. This can lead to:
+Businesses that manage support requests manually can experience delayed responses, disorganised enquiries, difficulty identifying urgent issues, and extra administrative work when assigning requests to the right team.
 
-* Delayed responses to customers.
-* Lost or poorly organised support requests.
-* Difficulty identifying urgent issues.
-* Manual assignment of tickets to support departments.
-* Poor tracking of customer complaints and enquiries.
+The Solution
 
-💡 The Solution
+This n8n workflow creates a consistent process for handling incoming support requests. A customer submits the form; the workflow prepares a ticket, evaluates its priority, routes it by department, records it in Google Sheets, and sends configured notifications.
 
-This automation provides a structured process for handling incoming support requests.
+Key Features
 
-When a customer submits the support form, the workflow automatically prepares a ticket, assigns a unique reference ID, applies priority rules, records the information in Google Sheets, and notifies the relevant support department.
+* Customer support form for collecting enquiries.
+* Unique ticket ID generation.
+* Rule-based priority classification.
+* Department routing: Billing, Technical Support, and General Support.
+* Critical-ticket alerts.
+* Email notifications to support teams and customers.
+* Google Sheets ticket logging.
 
-Customers with valid email addresses also receive an automated confirmation.
+How It Works
 
-⚙️ Key Features
+1. A customer submits the n8n support form.
+2. The workflow prepares the submission and generates a ticket ID.
+3. Configured conditions determine ticket priority and department.
+4. Ticket information is saved in Google Sheets.
+5. Critical tickets trigger a separate alert.
+6. The department router sends the request to the appropriate team.
+7. A customer confirmation email is sent when a valid email is supplied.
 
-* Customer Support Form: Collects customer name, email, category, severity, and message.
-* Automatic Ticket Generation: Creates a unique ticket reference for each submission.
-* Priority Classification: Applies configured rules to identify critical, high, medium, and low-priority requests.
-* Departmental Routing: Routes billing, technical, and general enquiries to the appropriate teams.
-* Email Notifications: Alerts support staff when tickets require attention.
-* Customer Confirmation: Sends an acknowledgement email when a valid customer email is provided.
-* Google Sheets Integration: Stores ticket information for tracking and record management.
+Priority Classification Rules
 
-🔄 How the Workflow Works
-
-1. A customer submits the online support form.
-2. n8n receives the submission.
-3. The workflow prepares the ticket and generates a unique ticket ID.
-4. Priority rules determine the ticket’s urgency.
-5. Ticket information is saved in Google Sheets.
-6. Critical tickets trigger an alert to the support team.
-7. The request is routed to the appropriate department.
-8. The relevant team receives an email notification.
-9. The customer receives a confirmation email when a valid email address is available.
-
-🎯 Priority Classification Rules
-
-The workflow uses configured conditions to classify incoming tickets:
-
-Priority	Classification rule
-Critical	Service completely unavailable or severity marked Critical
-High	Severity marked High or request falls under Payment/Billing
-Medium	Technical problem without a higher priority condition
+Priority	Rule
+Critical	Service completely unavailable, or severity marked Critical
+High	Severity marked High, or category is Payment/Billing
+Medium	Technical Problem when no higher-priority rule applies
 Low	Other general requests
 
-These are rule-based conditions, not AI-generated classifications.
+Important: Priority and department assignment in this version use condition-based rules in n8n. They are not generated by an AI model.
 
-🖼️ Workflow Screenshots
-
-Workflow Overview
+Workflow Screenshots
 
 Customer Support Form
 
+Workflow Overview
+
 Ticket Processing
 
-Departmental Routing
+Department Routing
 
 Email Notifications
 
@@ -80,69 +64,61 @@ Google Sheets Ticket Records
 
 Additional Workflow View
 
-🧰 Technology Stack
+Technology Stack
 
 * n8n: Workflow automation and orchestration.
-* Google Forms / n8n Form Trigger: Customer request collection.
+* Gmail: Team alerts and customer confirmations.
 * Google Sheets: Ticket storage and tracking.
-* Gmail: Customer and internal team notifications.
 
-🧪 Testing and Validation
+Testing and Validation
 
-The workflow was tested with customer support submissions to verify:
+The demonstration was tested with sample customer-support submissions. Testing confirmed that a submitted ticket could be prepared, recorded in Google Sheets, and generate an email notification.
 
-* Successful form submission.
-* Automatic ticket preparation and ID generation.
-* Priority evaluation and departmental routing.
-* Successful storage of ticket information in Google Sheets.
-* Email notification delivery.
+Priority conditions and routing paths should be tested again after adapting the template to a business’s own accounts and requirements.
 
-A successful test confirmed that a submitted ticket was recorded in Google Sheets and an email notification was received.
+Get the Workflow
 
-🚀 Business Applications
+Download the n8n Workflow JSON
 
-This automation can be adapted for:
+Setup Instructions
 
-* E-commerce businesses.
-* Hotels and hospitality companies.
-* Service-based businesses.
+1. Import the JSON file into your n8n instance.
+2. Connect your own Gmail and Google Sheets credentials.
+3. Select your destination Google Sheets document and worksheet.
+4. Replace the example team email addresses in the Gmail nodes.
+5. Confirm the Google Sheets column mapping matches your sheet headings.
+6. Test every category, priority, routing path, and email outcome before activating the workflow.
+
+Configuration note: The exported workflow is a template. It does not include private credentials or a connected customer spreadsheet. Configure your own accounts, recipients, and destinations before use.
+
+Business Applications
+
+This workflow can be adapted for:
+
+* E-commerce stores.
+* Hotels and hospitality businesses.
 * Online businesses.
-* Customer support departments.
-* Small and medium-sized enterprises.
+* Service businesses.
+* Small and medium-sized organisations.
 
-It can help reduce repetitive administrative work, improve ticket organisation, and make customer support processes easier to manage.
+It helps organise incoming requests and reduce repetitive manual handling. It does not replace human review or the support team’s responsibility to respond.
 
-📥 Installation and Setup
-
-1. Install or access an n8n instance.
-2. Import the workflow JSON file from the workflow folder.
-3. Configure the required Google Sheets and Gmail credentials.
-4. Connect the workflow to your preferred customer support form.
-5. Review and customise the priority and routing conditions.
-6. Test the workflow before using it in a live business environment.
-
-Note: Credentials and business-specific settings must be configured by the person deploying the workflow.
-
-👨‍💻 About the Developer
+About the Developer
 
 Solomon Builds AI
 
-I build practical AI and business automation solutions using n8n and other modern technologies.
+I build practical workflow automation solutions with n8n and modern AI and automation tools, helping businesses streamline repetitive processes and improve operational efficiency.
 
-My focus is helping businesses streamline repetitive processes, improve operational efficiency, and create better customer experiences through automation.
+Contact
 
-📩 Contact
+Interested in a customer-support workflow or a custom business automation?
 
-Interested in automating your customer support process or building a customised workflow for your business?
-
-Developer: Solomon – Solomon Builds AI
-
-Email: solomonchidubem12@gmail.com
-
-GitHub: https://github.com/solomonbuildsAI
+* Developer: Solomon — Solomon Builds AI
+* Email: solomonchidubem12@gmail.com
+* GitHub: github.com/solomonbuildsAI
 
 For business enquiries, project collaborations, or custom automation solutions, feel free to reach out.
 
 ⸻
 
-Built by Solomon Builds AI | Demonstrating practical business process automation with n8n.
+Built by Solomon Builds AI | Practical business process automation with n8n.
