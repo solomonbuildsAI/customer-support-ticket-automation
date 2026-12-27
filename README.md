@@ -10,8 +10,6 @@ Portfolio demonstration: This repository contains a reusable workflow template. 
 
 ▶ Watch the Customer Support Ticket Automation Demo on YouTube
 
-[▶ Watch the Customer Support Ticket Automation Demo](https://youtu.be/Wx3Gx_CAh34)
-
 The Problem
 
 Businesses that manage support requests manually can experience delayed responses, disorganised enquiries, difficulty identifying urgent issues, and extra administrative work when assigning requests to the right team.
@@ -95,7 +93,7 @@ Setup Instructions
 
 Configuration note: The exported workflow is a template. It does not include private credentials or a connected customer spreadsheet. Configure your own accounts, recipients, and destinations before use.
 
-[Download the n8n Workflow JSON](workflow/customer-support-ticket-automation.json)
+Download the n8n Workflow JSON
 
 Business Applications
 
