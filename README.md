@@ -93,8 +93,6 @@ Setup Instructions
 
 Configuration note: The exported workflow is a template. It does not include private credentials or a connected customer spreadsheet. Configure your own accounts, recipients, and destinations before use.
 
-Download the n8n Workflow JSON
-
 Business Applications
 
 This workflow can be adapted for:
