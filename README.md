@@ -10,6 +10,8 @@ Portfolio demonstration: This repository contains a reusable workflow template. 
 
 ▶ Watch the Customer Support Ticket Automation Demo on YouTube
 
+[▶ Watch the Customer Support Ticket Automation Demo](https://youtu.be/Wx3Gx_CAh34)
+
 The Problem
 
 Businesses that manage support requests manually can experience delayed responses, disorganised enquiries, difficulty identifying urgent issues, and extra administrative work when assigning requests to the right team.
