@@ -174,6 +174,17 @@ The main workflow template must be configured and tested with your own accounts 
 
 Both workflows are reusable templates. Connect your own Gmail OAuth2 credentials and configure your notification email before testing.
 
+## Importing and Configuring the Workflow
+
+After importing the workflow into n8n:
+
+1. Connect your own Gmail and Google Sheets credentials.
+2. Select your own Google spreadsheet and worksheet.
+3. Replace the example email addresses with your team's actual email addresses.
+4. Test the workflow before using it with real customer requests.
+
+**Privacy:** The GitHub JSON files are reusable templates. They do not contain personal credentials or private account details. Keep your passwords, API keys, credentials and personal account information inside your own n8n setup. Never upload them to GitHub.
+
 ## Setup Instructions
 
 1. Import the main workflow JSON into your n8n instance.
