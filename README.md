@@ -4,7 +4,7 @@
 
 A practical customer-support automation system that captures incoming requests, generates unique ticket references, classifies priority using configurable rules, routes tickets to the appropriate department, sends email notifications, and records tickets in Google Sheets.
 
-This repository contains a reusable portfolio demonstration and workflow templates.
+This repository contains a reusable portfolio demonstration and workflow template.
 
 ## Project Demonstration
 
@@ -53,7 +53,7 @@ This n8n automation provides a structured process for handling customer-support 
 
 ## Error Monitoring and Notifications
 
-A separate n8n workflow named **Customer Support Error Monitoring** monitors failures and sends an email notification through Gmail.
+A separate n8n workflow named **Customer Support Error Monitoring** monitors workflow failures and sends an email notification through Gmail.
 
 ### Error-monitoring process
 
@@ -64,23 +64,25 @@ A separate n8n workflow named **Customer Support Error Monitoring** monitors fai
 
 ### Testing
 
-The error-monitoring workflow was tested using a separate temporary webhook test workflow. A deliberate test failure successfully triggered the Error Trigger and Gmail notification.
+The error-monitoring workflow was tested using a separate temporary webhook test workflow.
 
-The temporary test workflow was deactivated after testing.
+A deliberate test failure successfully triggered the Error Trigger and Gmail notification. The temporary test workflow was deactivated after testing.
 
 ### Configuration
 
 To use error monitoring:
 
-1. Import `Customer Support Error Monitoring.json` into n8n.
+1. Configure the separate Customer Support Error Monitoring workflow in your own n8n instance.
 2. Connect your own Gmail OAuth2 credential.
-3. Set the notification recipient to your preferred administrator email.
+3. Set your preferred administrator email as the notification recipient.
 4. Open the main workflow's Settings.
-5. Select `Customer Support Error Monitoring` under Error Workflow.
+5. Select Customer Support Error Monitoring under Error Workflow.
 6. Save and activate the relevant workflows.
 7. Test the notification process before production use.
 
 The error-monitoring workflow must be assigned in the settings of each workflow you want it to monitor.
+
+**Repository note:** The error-monitoring workflow is configured and tested separately in n8n. Its JSON export is intentionally not included in this public repository.
 
 ## Workflow Screenshots
 
@@ -155,6 +157,7 @@ The error-monitoring workflow must be assigned in the settings of each workflow 
 The main workflow was tested with sample customer-support submissions.
 
 Testing covered:
+
 - Ticket creation and reference generation.
 - Priority classification.
 - Department routing.
@@ -163,26 +166,27 @@ Testing covered:
 - Critical-ticket alerts.
 - Error-triggered Gmail notifications.
 
-The exported workflows are templates and must be configured and tested with the user's own accounts before production use.
+The main workflow template must be configured and tested with your own accounts before production use.
 
-## Get the Workflows
+## Get the Workflow
 
-- Main workflow: `workflow/customer-support-ticket-automation.json`
-- Error-monitoring workflow: `Customer Support Error Monitoring.json`
+- **Main workflow:** [`workflow/customer-support-ticket-automation.json`](workflow/customer-support-ticket-automation.json)
+
+The separate error-monitoring workflow is not included in the public repository. It must be configured independently in n8n.
 
 ## Setup Instructions
 
 1. Import the main workflow JSON into your n8n instance.
-2. Import the error-monitoring workflow JSON.
-3. Connect your own Gmail OAuth2 credentials.
-4. Connect your Google Sheets account.
-5. Select your destination spreadsheet and worksheet.
-6. Replace example team email addresses with your own recipients.
+2. Connect your own Gmail OAuth2 credentials.
+3. Connect your Google Sheets account.
+4. Select your destination spreadsheet and worksheet.
+5. Replace example team email addresses with your own recipients.
+6. Configure your separate error-monitoring workflow if required.
 7. Assign the error-monitoring workflow in the main workflow's Settings.
 8. Test all ticket categories, priority conditions, routing paths, and notification outcomes.
 9. Activate the workflows after successful testing.
 
-**Configuration note:** Exported workflow files do not provide your private credentials or connected spreadsheet. Each user must configure their own accounts and destinations.
+**Configuration note:** The exported main workflow is a reusable template. It does not provide private credentials or your connected spreadsheet. Each user must configure their own accounts and destinations.
 
 ## Business Applications
 
@@ -196,6 +200,15 @@ This automation can be adapted for:
 
 It helps organise incoming requests and reduce repetitive manual handling. It does not replace human review or the support team's responsibility to respond.
 
+## Responsible Use
+
+- Use test data during initial configuration.
+- Restrict access to customer-support records.
+- Protect customer information and credentials.
+- Monitor workflow failures.
+- Ensure urgent issues receive human review.
+- Do not treat automated alerts as a replacement for emergency response.
+
 ## About the Developer
 
 **Solomon Builds AI**
@@ -206,9 +219,9 @@ I build practical workflow automation solutions using n8n and modern AI and auto
 
 Interested in a customer-support workflow or custom business automation?
 
-- Developer: Solomon — Solomon Builds AI
-- Email: solomonchidubem12@gmail.com
-- GitHub: [github.com/solomonbuildsAI](https://github.com/solomonbuildsAI)
+- **Developer:** Solomon — Solomon Builds AI
+- **Email:** solomonchidubem12@gmail.com
+- **GitHub:** [github.com/solomonbuildsAI](https://github.com/solomonbuildsAI)
 
 For business enquiries, project collaborations, or custom automation solutions, feel free to reach out.
 
