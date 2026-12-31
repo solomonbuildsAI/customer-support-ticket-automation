@@ -1,0 +1,68 @@
+{
+  "name": "Customer Support Error Monitoring",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        -64
+      ],
+      "id": "d31550ea-0822-4841-8246-30f14eade740",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "solomonchidubem12@gmail.com",
+        "subject": "Customer Support Workflow Error Alert",
+        "message": "=CUSTOMER SUPPORT WORKFLOW ERROR  An error has occurred in the Customer Support Ticket Automation workflow.  Workflow: {{ $json.workflow.name }} Execution ID: {{ $json.execution.id }} Error: {{ $json.execution.error.message }}  Please check the failed execution in n8n.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        -64
+      ],
+      "id": "8aadb93d-99f7-4e63-a70f-005974c2d17f",
+      "name": "Send a message",
+      "webhookId": "de0e25f9-2824-4f8c-8ccc-2f56b4630e55",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HSPQeTZVVV6Qys5x",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f48753c9-7011-4250-b9ac-8417e2604b6e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "183d56482ff1f88218d811aad619438b193772f9b1599754da9e5c3fca43373e"
+  },
+  "nodeGroups": [],
+  "id": "phs0QCmkCM3ENB75",
+  "tags": []
+}
