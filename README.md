@@ -82,8 +82,6 @@ To use error monitoring:
 
 The error-monitoring workflow must be assigned in the settings of each workflow you want it to monitor.
 
-**Repository note:** The error-monitoring workflow is configured and tested separately in n8n. Its JSON export is intentionally not included in this public repository.
-
 ## Workflow Screenshots
 
 ### Main Workflow
@@ -183,12 +181,14 @@ Both workflows are reusable templates. Connect your own Gmail OAuth2 credentials
 3. Connect your Google Sheets account.
 4. Select your destination spreadsheet and worksheet.
 5. Replace example team email addresses with your own recipients.
-6. Configure your separate error-monitoring workflow if required.
+6. Import and configure the separate error-monitoring workflow.
 7. Assign the error-monitoring workflow in the main workflow's Settings.
 8. Test all ticket categories, priority conditions, routing paths, and notification outcomes.
 9. Activate the workflows after successful testing.
 
 **Configuration note:** The exported main workflow is a reusable template. It does not provide private credentials or your connected spreadsheet. Each user must configure their own accounts and destinations.
+
+The error-monitoring workflow is also provided as a reusable template. Connect your own Gmail OAuth2 credential and replace the example notification recipient before use.
 
 ## Business Applications
 
