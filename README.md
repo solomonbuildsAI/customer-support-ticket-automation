@@ -168,11 +168,13 @@ Testing covered:
 
 The main workflow template must be configured and tested with your own accounts before production use.
 
-## Get the Workflow
+## Get the Workflows
 
-- **Main workflow:** [`workflow/customer-support-ticket-automation.json`](workflow/customer-support-ticket-automation.json)
+- **Main workflow:** [Customer Support Ticket Automation](workflow/customer-support-ticket-automation.json)
 
-The separate error-monitoring workflow is not included in the public repository. It must be configured independently in n8n.
+- **Error monitoring workflow:** [Customer Support Error Monitoring](Customer_Support_Error_Monitoring_Cleaned.json)
+
+Both workflows are reusable templates. Connect your own Gmail OAuth2 credentials and configure your notification email before testing.
 
 ## Setup Instructions
 
