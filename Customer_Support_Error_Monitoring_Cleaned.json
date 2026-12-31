@@ -1,0 +1,55 @@
+{
+  "name": "Customer Support Error Monitoring",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        -64
+      ],
+      "id": "d31550ea-0822-4841-8246-30f14eade740",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_NOTIFICATION_EMAIL@example.com",
+        "subject": "Customer Support Workflow Error Alert",
+        "message": "=CUSTOMER SUPPORT WORKFLOW ERROR  An error has occurred in the Customer Support Ticket Automation workflow.  Workflow: {{ $json.workflow.name }} Execution ID: {{ $json.execution.id }} Error: {{ $json.execution.error.message }}  Please check the failed execution in n8n.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        -64
+      ],
+      "id": "8aadb93d-99f7-4e63-a70f-005974c2d17f",
+      "name": "Send a message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
