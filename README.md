@@ -88,23 +88,23 @@ The error-monitoring workflow must be assigned in the settings of each workflow 
 
 **1. Customer Support Form**
 
-![Customer Support Form](Screenshots/01-customer-support-form.png%20.PNG)
+![Customer Support Form](Screenshots/01-customer-support-form.png)
 
 **2. Workflow Overview**
 
-![Workflow Overview](Screenshots/%2002-workflow-overview.png.PNG)
+![Workflow Overview](Screenshots/02-workflow-overview.png)
 
 **3. Ticket Processing**
 
-![Ticket Processing](Screenshots/03-ticket-processing.png.PNG)
+![Ticket Processing](Screenshots/03-ticket-processing.png)
 
 **4. Priority Classification**
 
-![Priority Classification](Screenshots/04-priority-classification.png.png)
+![Priority Classification](Screenshots/04-priority-classification.png)
 
 **5. Department Routing**
 
-![Department Routing](Screenshots/05-department-routing.png.png)
+![Department Routing](Screenshots/05-department-routing.png)
 
 **6. Critical Ticket Alert**
 
@@ -112,11 +112,11 @@ The error-monitoring workflow must be assigned in the settings of each workflow 
 
 **7. Email Notifications**
 
-![Email Notifications](Screenshots/07-email-notifications.png.jpeg)
+![Email Notifications](Screenshots/07-email-notifications.jpeg)
 
 **8. Google Sheets Ticket Records**
 
-![Google Sheets Records](Screenshots/08-google-sheets-ticket-records.png.png)
+![Google Sheets Records](Screenshots/08-google-sheets-ticket-records.png)
 
 **9. Successful Workflow Execution**
 
@@ -124,17 +124,17 @@ The error-monitoring workflow must be assigned in the settings of each workflow 
 
 **10. Ticket Submission Example**
 
-![Ticket Submission](Screenshots/10-ticket-submission-example.png.png)
+![Ticket Submission](Screenshots/10-ticket-submission-example.png)
 
 **11. Ticket Reference Example**
 
-![Ticket Reference](Screenshots/11-ticket-reference-example.png.png)
+![Ticket Reference](Screenshots/11-ticket-reference-example.png)
 
 ### Error Monitoring
 
 **12. Error Monitoring Workflow**
 
-![Error Monitoring Workflow](Screenshots/12-error-monitoring-workflow.png.png)
+![Error Monitoring Workflow](Screenshots/12-error-monitoring-workflow.png)
 
 **13. Successful Error Monitoring Execution**
 
