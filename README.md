@@ -168,7 +168,7 @@ The main workflow template must be configured and tested with your own accounts 
 
 ## Get the Workflows
 
-- **Main workflow:** [Customer Support Ticket Automation](workflow/customer-support-ticket-automation.json)
+- **Main workflow:** [Customer Support Ticket Automation](customer-support-ticket-automation.json)
 
 - **Error monitoring workflow:** [Customer Support Error Monitoring](Customer_Support_Error_Monitoring_Cleaned.json)
 
